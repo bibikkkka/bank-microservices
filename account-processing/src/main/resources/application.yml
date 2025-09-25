@@ -1,0 +1,20 @@
+server:
+   port: 8083
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/account_processing_db #todo to change to docker
+    username: account_user
+    password: account_pass
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        use-new-id-generator-mappings: true
+  liquibase:
+    enabled: true
+    change-log: classpath:/db/changelog/master-changelog.xml

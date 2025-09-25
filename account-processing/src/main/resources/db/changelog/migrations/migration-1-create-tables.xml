@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet author="alexfil" id="1758713874-3">
+        <comment>Create tables for Account Processing service</comment>
+
+        <!-- Accounts -->
+        <createTable tableName="accounts">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="bigint"/>
+            <column name="balance" type="decimal(19,2)"/>
+            <column name="product_id" type="bigint"/>
+            <column name="interest_rate" type="bigint"/>
+            <column name="is_recalc" type="boolean"/>
+            <column name="card_exist" type="boolean"/>
+            <column name="status" type="varchar(255)"/>
+        </createTable>
+
+        <!-- Cards -->
+        <createTable tableName="cards">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="bigint"/>
+            <column name="card_id" type="bigint"/>
+            <column name="payment_system" type="varchar(255)"/>
+            <column name="card_status" type="varchar(255)"/>
+        </createTable>
+
+        <!-- Payments -->
+        <createTable tableName="payments">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="bigint"/>
+            <column name="payment_date" type="date"/>
+            <column name="amount" type="decimal(19,2)"/>
+            <column name="is_credit" type="boolean"/>
+            <column name="paid_at" type="datetime"/>
+            <column name="payment_type" type="varchar(255)"/>
+        </createTable>
+
+        <!-- Transactions -->
+        <createTable tableName="transactions">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="account_id" type="bigint"/>
+            <column name="card_id" type="bigint"/>
+            <column name="type" type="varchar(255)"/>
+            <column name="amount" type="decimal(19,2)"/>
+            <column name="status" type="varchar(255)"/>
+            <column name="timestamp" type="datetime"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="cards" constraintName="fk_cards_accounts" referencedColumnNames="id" referencedTableName="accounts" onDelete="NO ACTION" onUpdate="CASCADE"/>
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="payments" constraintName="fk_payments_accounts" referencedColumnNames="id" referencedTableName="accounts" onDelete="NO ACTION" onUpdate="CASCADE"/>
+        <addForeignKeyConstraint baseColumnNames="account_id" baseTableName="transactions" constraintName="fk_transactions_accounts" referencedColumnNames="id" referencedTableName="accounts" onDelete="NO ACTION" onUpdate="CASCADE"/>
+        <addForeignKeyConstraint baseColumnNames="card_id" baseTableName="transactions" constraintName="fk_transactions_cards" referencedColumnNames="id" referencedTableName="cards" onDelete="NO ACTION" onUpdate="CASCADE"/>
+    </changeSet>
+</databaseChangeLog>

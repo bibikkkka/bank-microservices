@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet author="alexfil" id="1758713874-4">
+        <comment>Initial data insertion into all tables.</comment>
+
+        <!-- === ACCOUNTS TABLE DATA === -->
+        <insert tableName="accounts">
+            <column name="id" valueNumeric="51"/>
+            <column name="client_id" valueNumeric="51"/>
+            <column name="balance" valueNumeric="10000.00"/>
+            <column name="product_id" valueNumeric="51"/>
+            <column name="interest_rate" valueNumeric="5"/>
+            <column name="is_recalc" valueBoolean="true"/>
+            <column name="card_exist" valueBoolean="true"/>
+            <column name="status" value="ACTIVE"/>
+        </insert>
+        <insert tableName="accounts">
+            <column name="id" valueNumeric="52"/>
+            <column name="client_id" valueNumeric="52"/>
+            <column name="balance" valueNumeric="5000.00"/>
+            <column name="product_id" valueNumeric="52"/>
+            <column name="interest_rate" valueNumeric="7"/>
+            <column name="is_recalc" valueBoolean="false"/>
+            <column name="card_exist" valueBoolean="false"/>
+            <column name="status" value="INACTIVE"/>
+        </insert>
+
+        <!-- === CARDS TABLE DATA === -->
+        <insert tableName="cards">
+            <column name="id" valueNumeric="51"/>
+            <column name="account_id" valueNumeric="51"/>
+            <column name="card_id" valueNumeric="1234567890123456"/>
+            <column name="payment_system" value="VISA"/>
+            <column name="card_status" value="ACTIVE"/>
+        </insert>
+        <insert tableName="cards">
+            <column name="id" valueNumeric="52"/>
+            <column name="account_id" valueNumeric="52"/>
+            <column name="card_id" valueNumeric="9876543210987654"/>
+            <column name="payment_system" value="MASTERCARD"/>
+            <column name="card_status" value="BLOCKED"/>
+        </insert>
+
+        <!-- === PAYMENTS TABLE DATA === -->
+        <insert tableName="payments">
+            <column name="id" valueNumeric="51"/>
+            <column name="account_id" valueNumeric="51"/>
+            <column name="payment_date" value="2024-01-15"/>
+            <column name="amount" valueNumeric="1000.00"/>
+            <column name="is_credit" valueBoolean="true"/>
+            <column name="paid_at" value="2024-01-15 12:00:00"/>
+            <column name="payment_type" value="MONTHLY_PAYMENT"/>
+        </insert>
+        <insert tableName="payments">
+            <column name="id" valueNumeric="52"/>
+            <column name="account_id" valueNumeric="52"/>
+            <column name="payment_date" value="2024-02-15"/>
+            <column name="amount" valueNumeric="500.00"/>
+            <column name="is_credit" valueBoolean="false"/>
+            <column name="paid_at" value="2024-02-15 14:30:00"/>
+            <column name="payment_type" value="SERVICE_CHARGE"/>
+        </insert>
+
+        <!-- === TRANSACTIONS TABLE DATA === -->
+        <insert tableName="transactions">
+            <column name="id" valueNumeric="51"/>
+            <column name="account_id" valueNumeric="51"/>
+            <column name="card_id" valueNumeric="51"/>
+            <column name="type" value="CREDIT"/>
+            <column name="amount" valueNumeric="500.00"/>
+            <column name="status" value="COMPLETE"/>
+            <column name="timestamp" value="2024-01-15 12:00:00"/>
+        </insert>
+        <insert tableName="transactions">
+            <column name="id" valueNumeric="52"/>
+            <column name="account_id" valueNumeric="52"/>
+            <column name="card_id" valueNumeric="52"/>
+            <column name="type" value="DEBIT"/>
+            <column name="amount" valueNumeric="250.00"/>
+            <column name="status" value="BLOCKED"/>
+            <column name="timestamp" value="2024-02-15 14:30:00"/>
+        </insert>
+
+    </changeSet>
+</databaseChangeLog>

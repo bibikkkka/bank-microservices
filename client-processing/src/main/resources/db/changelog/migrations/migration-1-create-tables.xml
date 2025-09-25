@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet author="alexfil" id="1758713874-1">
+        <comment>Create tables for entities</comment>
+
+        <!-- Таблица Users -->
+        <createTable tableName="users">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="login" type="varchar(255)">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="password" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="email" type="varchar(255)">
+                <constraints unique="true"/>
+            </column>
+        </createTable>
+
+        <!-- Таблица Clients -->
+        <createTable tableName="clients">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="user_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="client_id" type="bigint">
+                <constraints nullable="false" unique="true"/>
+            </column>
+            <column name="first_name" type="varchar(255)"/>
+            <column name="middle_name" type="varchar(255)"/>
+            <column name="last_name" type="varchar(255)"/>
+            <column name="date_of_birth" type="date"/>
+            <column name="document_id" type="bigint"/>
+            <column name="document_type" type="varchar(255)"/>
+            <column name="document_prefix" type="varchar(255)"/>
+            <column name="document_suffix" type="varchar(255)"/>
+        </createTable>
+
+        <!-- Таблица Products -->
+        <createTable tableName="products">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)"/>
+            <column name="key" type="varchar(255)"/>
+            <column name="created_date" type="date"/>
+        </createTable>
+
+        <!-- Таблица ClientProducts -->
+        <createTable tableName="client_products">
+            <column name="id" type="bigint">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="product_id" type="bigint">
+                <constraints nullable="false"/>
+            </column>
+            <column name="open_date" type="date"/>
+            <column name="close_date" type="date"/>
+            <column name="status" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <addForeignKeyConstraint baseColumnNames="user_id" baseTableName="clients" constraintName="fk_clients_users" referencedColumnNames="id" referencedTableName="users" onDelete="NO ACTION" onUpdate="CASCADE"/>
+        <addForeignKeyConstraint baseColumnNames="client_id" baseTableName="client_products" constraintName="fk_client_products_clients" referencedColumnNames="id" referencedTableName="clients" onDelete="NO ACTION" onUpdate="CASCADE"/>
+        <addForeignKeyConstraint baseColumnNames="product_id" baseTableName="client_products" constraintName="fk_client_products_products" referencedColumnNames="id" referencedTableName="products" onDelete="NO ACTION" onUpdate="CASCADE"/>
+
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet author="alexfil" id="1758802848-2">
+        <comment>Initial data insertion into all tables.</comment>
+
+        <!-- Данные для таблицы Product Registry -->
+        <insert tableName="product_registry">
+            <column name="id" valueNumeric="51"/>
+            <column name="client_id" valueNumeric="1001"/>
+            <column name="account_id" valueNumeric="2001"/>
+            <column name="product_id" valueNumeric="3001"/>
+            <column name="interest_rate" valueNumeric="10"/>
+            <column name="open_date" value="2024-01-01"/>
+        </insert>
+
+        <insert tableName="product_registry">
+            <column name="id" valueNumeric="52"/>
+            <column name="client_id" valueNumeric="1002"/>
+            <column name="account_id" valueNumeric="2002"/>
+            <column name="product_id" valueNumeric="3002"/>
+            <column name="interest_rate" valueNumeric="12"/>
+            <column name="open_date" value="2024-02-01"/>
+        </insert>
+
+        <!-- Данные для таблицы Payment Registry -->
+        <insert tableName="payment_registry">
+            <column name="id" valueNumeric="51"/>
+            <column name="product_registry_id" valueNumeric="51"/>
+            <column name="payment_date" value="2024-01-15"/>
+            <column name="payment_amount" valueNumeric="1000.00"/>
+            <column name="interest_rate_amount" valueNumeric="100.00"/>
+            <column name="debt_amount" valueNumeric="900.00"/>
+            <column name="expired" valueBoolean="false"/>
+            <column name="payment_expiration_date" value="2024-01-31"/>
+        </insert>
+
+        <insert tableName="payment_registry">
+            <column name="id" valueNumeric="52"/>
+            <column name="product_registry_id" valueNumeric="52"/>
+            <column name="payment_date" value="2024-02-15"/>
+            <column name="payment_amount" valueNumeric="1500.00"/>
+            <column name="interest_rate_amount" valueNumeric="150.00"/>
+            <column name="debt_amount" valueNumeric="1350.00"/>
+            <column name="expired" valueBoolean="true"/>
+            <column name="payment_expiration_date" value="2024-02-28"/>
+        </insert>
+    </changeSet>
+</databaseChangeLog>

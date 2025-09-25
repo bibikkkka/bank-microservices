@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet author="alexfil" id="1758713874-2">
+        <comment>Initial data insertion into all tables.</comment>
+
+        <!-- === USERS TABLE DATA === -->
+        <insert tableName="users">
+            <column name="id" valueNumeric="51"/>
+            <column name="login" value="admin"/>
+            <column name="password" value="admin"/>
+            <column name="email" value="admin@example.com"/>
+        </insert>
+        <insert tableName="users">
+            <column name="id" valueNumeric="52"/>
+            <column name="login" value="employee"/>
+            <column name="password" value="$2a$10$DflKzXyWZvH7oVhYJpQOeuCwPnFzNlRkTQ5uJX7i5jS5jI6oU7v8"/>
+            <column name="email" value="employee@example.com"/>
+        </insert>
+
+        <!-- === CLIENTS TABLE DATA === -->
+        <insert tableName="clients">
+            <column name="id" valueNumeric="51"/>
+            <column name="user_id" valueNumeric="51"/>
+            <column name="client_id" value="770100000001"/>
+            <column name="first_name" value="Вячеслав"/>
+            <column name="middle_name" value="Александрович"/>
+            <column name="last_name" value="Астафьев"/>
+            <column name="date_of_birth" value="1990-01-01"/>
+            <column name="document_type" value="PASSPORT"/>
+            <column name="document_id" value="1234567890"/>
+            <column name="document_prefix" value="AA"/>
+            <column name="document_suffix" value="BB"/>
+        </insert>
+        <insert tableName="clients">
+            <column name="id" valueNumeric="52"/>
+            <column name="user_id" valueNumeric="52"/>
+            <column name="client_id" value="770200000023"/>
+            <column name="first_name" value="Елизавета"/>
+            <column name="middle_name" value="Варвара"/>
+            <column name="last_name" value="Аранова"/>
+            <column name="date_of_birth" value="1985-05-15"/>
+            <column name="document_type" value="INT_PASSPORT"/>
+            <column name="document_id" value="9876543210"/>
+            <column name="document_prefix" value="XX"/>
+            <column name="document_suffix" value="YY"/>
+        </insert>
+
+        <!-- === PRODUCTS TABLE DATA === -->
+        <insert tableName="products">
+            <column name="id" valueNumeric="51"/>
+            <column name="name" value="Депозитный счет"/>
+            <column name="key" value="DC"/>
+            <column name="created_date" value="2024-01-01"/>
+        </insert>
+        <insert tableName="products">
+            <column name="id" valueNumeric="52"/>
+            <column name="name" value="Кредитная карта"/>
+            <column name="key" value="CC"/>
+            <column name="created_date" value="2024-02-01"/>
+        </insert>
+
+        <!-- === CLIENT_PRODUCTS TABLE DATA === -->
+        <insert tableName="client_products">
+            <column name="id" valueNumeric="51"/>
+            <column name="client_id" valueNumeric="51"/>
+            <column name="product_id" valueNumeric="51"/>
+            <column name="open_date" value="2024-03-01"/>
+            <column name="status" value="ACTIVE"/>
+        </insert>
+        <insert tableName="client_products">
+            <column name="id" valueNumeric="52"/>
+            <column name="client_id" valueNumeric="52"/>
+            <column name="product_id" valueNumeric="52"/>
+            <column name="open_date" value="2024-04-01"/>
+            <column name="status" value="BLOCKED"/>
+        </insert>
+
+    </changeSet>
+</databaseChangeLog>

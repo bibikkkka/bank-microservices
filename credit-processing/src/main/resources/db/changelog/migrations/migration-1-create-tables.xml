@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.3.xsd">
+
+    <changeSet author="alexfil" id="1758802848-1">
+        <comment>Create tables for Credit Processing service</comment>
+
+        <!-- Product Registry -->
+        <createTable tableName="product_registry">
+            <column name="id" type="bigint" autoIncrement="${autoIncrement}" startWith="50">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="client_id" type="bigint"/>
+            <column name="account_id" type="bigint"/>
+            <column name="product_id" type="bigint"/>
+            <column name="interest_rate" type="bigint"/>
+            <column name="open_date" type="date"/>
+        </createTable>
+
+        <!-- Payment Registry -->
+        <createTable tableName="payment_registry">
+            <column name="id" type="bigint" autoIncrement="${autoIncrement}" startWith="50">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="product_registry_id" type="bigint"/>
+            <column name="payment_date" type="date"/>
+            <column name="payment_amount" type="decimal(19,2)"/>
+            <column name="interest_rate_amount" type="decimal(19,2)"/>
+            <column name="debt_amount" type="decimal(19,2)"/>
+            <column name="expired" type="boolean"/>
+            <column name="payment_expiration_date" type="date"/>
+        </createTable>
+
+        <addForeignKeyConstraint baseColumnNames="product_registry_id"
+                                 baseTableName="payment_registry"
+                                 constraintName="fk_payment_registry_product_registry"
+                                 referencedColumnNames="id"
+                                 referencedTableName="product_registry"
+                                 onDelete="NO ACTION"
+                                 onUpdate="CASCADE"/>
+
+    </changeSet>
+</databaseChangeLog>
