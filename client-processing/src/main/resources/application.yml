@@ -2,7 +2,7 @@ server:
   port: 8082
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/client_processing_db #todo to change to docker
+    url: jdbc:postgresql://${DB_HOST:localhost:5432}/client_processing_db
     username: client_user
     password: client_pass
     driver-class-name: org.postgresql.Driver

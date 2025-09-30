@@ -1,8 +1,8 @@
 server:
-  port: 8084
+  port: 8083
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/credit_processing_db #todo to change to docker
+    url: jdbc:postgresql://${DB_HOST:localhost:5432}/credit_processing_db
     username: credit_user
     password: credit_pass
     driver-class-name: org.postgresql.Driver

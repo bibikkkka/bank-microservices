@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  credit-service:
+    build: ./credit-processing
+    ports:
+      - "8083:8083"
+    environment:
+      DB_HOST: db-credit:5432
+    depends_on:
+      - db-credit
+    networks:
+      - app-network
+
+  db-credit:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: credit_user
+      POSTGRES_PASSWORD: credit_pass
+      POSTGRES_DB: credit_processing_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-credit-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+volumes:
+  db-credit-data:
+
+networks:
+  app-network:
